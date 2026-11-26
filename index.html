@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Progress Report - SWAYAM NPTEL</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="top-navbar">
+    <div class="navbar-inner">
+      <div class="brand-logos">
+        <img src="swayam_logo.png" alt="SWAYAM" class="brand-logo-img brand-logo-swayam" />
+        <img src="nptel_logo.png" alt="NPTEL" class="brand-logo-img" />
+      </div>
+
+      <div class="navbar-actions">
+        <div class="accessibility-wrapper">
+          <button
+            class="icon-btn"
+            id="accessibility-toggle"
+            type="button"
+            title="Accessibility"
+            aria-label="Accessibility"
+            aria-expanded="false"
+            aria-controls="accessibility-panel"
+          >
+            <img src="accessibility_logo.png" alt="Accessibility" class="accessibility-logo-img" />
+          </button>
+
+          <!-- Accessibility Popover -->
+          <div
+            class="accessibility-panel"
+            id="accessibility-panel"
+            role="dialog"
+            aria-label="Accessibility options"
+            hidden
+          >
+            <div class="a11y-header-pill">
+              Accessibility (Dark / Screen Reader / Font Size)
+            </div>
+
+            <div class="a11y-section">
+              <div class="a11y-section-label">THEME</div>
+              <div class="a11y-grid-2">
+                <button type="button" class="a11y-card is-active" id="theme-light" data-theme="light">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                  </svg>
+                  <span>Light</span>
+                </button>
+                <button type="button" class="a11y-card" id="theme-dark" data-theme="dark">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                  </svg>
+                  <span>Dark</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="a11y-section">
+              <div class="a11y-section-label">TEXT SIZE</div>
+              <div class="a11y-grid-3">
+                <button type="button" class="a11y-card" id="font-decrease">
+                  <span class="a11y-glyph">A&minus;</span>
+                  <span>A&minus; Decrease</span>
+                </button>
+                <button type="button" class="a11y-card is-active" id="font-normal">
+                  <span class="a11y-glyph">A</span>
+                  <span>Normal (<span id="font-percent">100%</span>)</span>
+                </button>
+                <button type="button" class="a11y-card" id="font-increase">
+                  <span class="a11y-glyph">A+</span>
+                  <span>A+ Increase</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="a11y-section">
+              <div class="a11y-section-label">SCREEN READER</div>
+              <div class="a11y-grid-2">
+                <button type="button" class="a11y-card" id="sr-selection">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                  <span>Read Selection</span>
+                </button>
+                <button type="button" class="a11y-card" id="sr-page">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                  <span>Read Page</span>
+                </button>
+                <button type="button" class="a11y-card is-muted" id="sr-pause" disabled>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" rx="1"/>
+                    <rect x="14" y="4" width="4" height="16" rx="1"/>
+                  </svg>
+                  <span>Pause</span>
+                </button>
+                <button type="button" class="a11y-card is-muted" id="sr-stop" disabled>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="5" width="14" height="14" rx="2"/>
+                  </svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <div class="a11y-speed-row">
+                <span class="a11y-speed-label">Speed: <span id="sr-speed-text">1.0&times;</span></span>
+                <div class="a11y-speed-controls">
+                  <button type="button" class="speed-btn" id="sr-speed-down" aria-label="Decrease reading speed">&minus;</button>
+                  <span class="speed-value" id="sr-speed-box">1.0&times;</span>
+                  <button type="button" class="speed-btn" id="sr-speed-up" aria-label="Increase reading speed">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="a11y-footer">
+              <button type="button" class="a11y-reset-btn" id="a11y-reset">Reset all</button>
+              <button type="button" class="a11y-close-btn" id="a11y-close">Close</button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn" type="button" title="More options" aria-label="More options">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <circle cx="6" cy="12" r="1.6"/>
+            <circle cx="12" cy="12" r="1.6"/>
+            <circle cx="18" cy="12" r="1.6"/>
+          </svg>
+        </button>
+        <div class="user-avatar" title="Vishruti Jadhav">VJ</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Page Container -->
+  <main class="page-container">
+    <a href="course.html" class="back-link">
+      <span aria-hidden="true">&larr;</span> Back to Course Outline
+    </a>
+
+    <!-- Student Summary Card -->
+    <section class="summary-card" aria-label="Student Details and Course Progress">
+      <div class="student-info">
+        <div class="info-item">
+          <span class="info-label">Date Enrolled</span>
+          <span class="info-value">2026-07-21</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <span class="info-value">vishruti.jadhav01@gmail.com</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Name</span>
+          <span class="info-value">VISHRUTI JADHAV</span>
+        </div>
+      </div>
+
+      <div class="progress-widget">
+        <div class="donut-wrapper" role="img" aria-label="Course Progress 76.92%">
+          <svg class="donut-chart" viewBox="0 0 120 120">
+            <circle class="donut-track" cx="60" cy="60" r="48" />
+            <circle class="donut-fill" cx="60" cy="60" r="48" data-progress="76.92" />
+          </svg>
+          <span class="donut-text">76.92%</span>
+        </div>
+        <span class="progress-caption">Course Progress</span>
+      </div>
+    </section>
+
+    <!-- Student Progress Report -->
+    <h1 class="section-heading">Student Progress Report</h1>
+
+    <div class="accordion-list">
+      <!-- 1. Assignment Scores -->
+      <div class="accordion-item">
+        <button
+          class="accordion-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="panel-assignments"
+        >
+          <span class="accordion-title">Assignment Scores</span>
+          <svg class="accordion-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="accordion-panel unit-panel" id="panel-assignments" hidden>
+          <p class="unit-note">Note : Please scroll down to see all assignment scores</p>
+
+          <div class="assignment-cards-list">
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 1 : Assignment 1</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">95</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 2 : Assignment 2</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">100</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 3 : Assignment 3</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">90</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 4 : Assignment 4</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">95</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 5 : Assignment 5</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">100</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 6 : Assignment 6</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">90</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 7 : Assignment 7</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">95</span>
+              </div>
+            </div>
+
+            <div class="assignment-card">
+              <div class="assignment-col">
+                <span class="assignment-label">Title</span>
+                <span class="assignment-value">Week 8 : Assignment 8</span>
+              </div>
+              <div class="assignment-col assignment-col-right">
+                <span class="assignment-label">Score</span>
+                <span class="assignment-value">100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Unit Wise Progress -->
+      <div class="accordion-item">
+        <button
+          class="accordion-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="panel-units"
+        >
+          <span class="accordion-title">Unit Wise Progress</span>
+          <svg class="accordion-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="accordion-panel unit-panel" id="panel-units" hidden>
+          <p class="unit-note">Note : The latest Course and Unit progress will be reflected within 24 hours.</p>
+
+          <div class="unit-cards-list">
+            <div class="unit-card">
+              <div class="unit-card-title">About NPTEL</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 75%;"></div></div>
+                  <span class="unit-bar-pct">75%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-dash">-</div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">How does an NPTEL online course work?</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 71.43%;"></div></div>
+                  <span class="unit-bar-pct">71.43%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-dash">-</div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 1: Introduction</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 75%;"></div></div>
+                  <span class="unit-bar-pct">75%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 2: Memory Management</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 62.5%;"></div></div>
+                  <span class="unit-bar-pct">62.5%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 3: Processes</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 80%;"></div></div>
+                  <span class="unit-bar-pct">80%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 4: Interrupts</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 66.67%;"></div></div>
+                  <span class="unit-bar-pct">66.67%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 5: Scheduling</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 70%;"></div></div>
+                  <span class="unit-bar-pct">70%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 6: Synchronization</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 75%;"></div></div>
+                  <span class="unit-bar-pct">75%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 7: Deadlocks and Threads</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 60%;"></div></div>
+                  <span class="unit-bar-pct">60%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Week 8: Security</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 80%;"></div></div>
+                  <span class="unit-bar-pct">80%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div>
+                  <span class="unit-bar-pct">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">DOWNLOAD VIDEOS</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 65%;"></div></div>
+                  <span class="unit-bar-pct">65%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-dash">-</div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Text Transcripts</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 70%;"></div></div>
+                  <span class="unit-bar-pct">70%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-dash">-</div>
+              </div>
+            </div>
+
+            <div class="unit-card">
+              <div class="unit-card-title">Books</div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Lesson Progress</div>
+                <div class="unit-bar-row">
+                  <div class="unit-bar-track"><div class="unit-bar-fill" style="width: 75%;"></div></div>
+                  <span class="unit-bar-pct">75%</span>
+                </div>
+              </div>
+              <div class="unit-metric">
+                <div class="unit-metric-label">Assignments Progress</div>
+                <div class="unit-dash">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Grading and Certifications Policy -->
+      <div class="accordion-item">
+        <button
+          class="accordion-header"
+          type="button"
+          aria-expanded="false"
+          aria-controls="panel-policy"
+        >
+          <span class="accordion-title">Grading and Certifications Policy</span>
+          <svg class="accordion-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="accordion-panel" id="panel-policy" hidden>
+          <div class="policy-content">
+            <p>
+              The course is free to enroll and learn from. But if you want a certificate, you have to register and write the proctored exam conducted by us in person at any of the designated exam centres.<br />
+              The exam is optional for a fee of Rs 1000/- (Rupees one thousand only).<br />
+              Date and Time of Exams: <strong>September 20, 2026</strong> Morning session 9am to 12 noon; Afternoon Session 2pm to 5pm.<br />
+              Registration url: Announcements will be made when the registration form is open for registrations.<br />
+              The online registration form has to be filled and the certification exam fee needs to be paid. More details will be made available when the exam registration form is published. If there are any changes, it will be mentioned then.<br />
+              Please check the form for more details on the cities where the exams will be held, the conditions you agree to when you fill the form etc.
+            </p>
+
+            <p><strong>CRITERIA TO GET A CERTIFICATE</strong></p>
+
+            <p>
+              Average assignment score = 25% of average of best 6 assignments out of the total 8 assignments given in the course.<br />
+              Exam score = 75% of the proctored certification exam score out of 100
+            </p>
+
+            <p>Final score = Average assignment score + Exam score</p>
+
+            <p><strong>Please note that assignments encompass all types (including quizzes, programming tasks, and essay submissions) available in the specific week.</strong></p>
+
+            <p><strong>YOU WILL BE ELIGIBLE FOR A CERTIFICATE ONLY IF AVERAGE ASSIGNMENT SCORE &gt;=10/25 AND EXAM SCORE &gt;= 30/75. If one of the 2 criteria is not met, you will not get the certificate even if the Final score &gt;= 40/100.</strong></p>
+
+            <p>Certificate will have your name, photograph and the score in the final exam with the breakup.It will have the logos of NPTEL and IIT Madras .It will be e-verifiable at <a href="http://nptel.ac.in/noc" target="_blank" rel="noopener noreferrer" class="inline-link">nptel.ac.in/noc</a>.</p>
+
+            <p>Only the e-certificate will be made available.</p>
+
+            <p>Hard copies will not be dispatched.</p>
+
+            <p>Once again, thanks for your interest in our online courses and certification. Happy learning.</p>
+
+            <p>- NPTEL team</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Subscription Notices -->
+    <footer class="footer-notices">
+      <p>
+        Announcement: You are currently receiving course related emails.
+        <a href="#unsubscribe-email" class="inline-link" onclick="event.preventDefault();">Click here to unsubscribe</a>
+      </p>
+      <p>
+        Discussion Forum:<br />
+        If you want to unsubscribe from forum
+        <a href="#unsubscribe-forum" class="inline-link" onclick="event.preventDefault();">Click here.</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

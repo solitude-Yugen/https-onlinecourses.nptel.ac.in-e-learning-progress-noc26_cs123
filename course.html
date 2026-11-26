@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction To Operating Systems - SWAYAM NPTEL</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="top-navbar">
+    <div class="navbar-inner">
+      <div class="brand-logos">
+        <img src="swayam_logo.png" alt="SWAYAM" class="brand-logo-img brand-logo-swayam" />
+        <img src="nptel_logo.png" alt="NPTEL" class="brand-logo-img" />
+      </div>
+
+      <div class="navbar-actions">
+        <div class="accessibility-wrapper">
+          <button
+            class="icon-btn"
+            id="accessibility-toggle"
+            type="button"
+            title="Accessibility"
+            aria-label="Accessibility"
+            aria-expanded="false"
+            aria-controls="accessibility-panel"
+          >
+            <img src="accessibility_logo.png" alt="Accessibility" class="accessibility-logo-img" />
+          </button>
+
+          <!-- Accessibility Popover -->
+          <div
+            class="accessibility-panel"
+            id="accessibility-panel"
+            role="dialog"
+            aria-label="Accessibility options"
+            hidden
+          >
+            <div class="a11y-header-pill">
+              Accessibility (Dark / Screen Reader / Font Size)
+            </div>
+
+            <div class="a11y-section">
+              <div class="a11y-section-label">THEME</div>
+              <div class="a11y-grid-2">
+                <button type="button" class="a11y-card is-active" id="theme-light" data-theme="light">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                  </svg>
+                  <span>Light</span>
+                </button>
+                <button type="button" class="a11y-card" id="theme-dark" data-theme="dark">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                  </svg>
+                  <span>Dark</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="a11y-section">
+              <div class="a11y-section-label">TEXT SIZE</div>
+              <div class="a11y-grid-3">
+                <button type="button" class="a11y-card" id="font-decrease">
+                  <span class="a11y-glyph">A&minus;</span>
+                  <span>A&minus; Decrease</span>
+                </button>
+                <button type="button" class="a11y-card is-active" id="font-normal">
+                  <span class="a11y-glyph">A</span>
+                  <span>Normal (<span id="font-percent">100%</span>)</span>
+                </button>
+                <button type="button" class="a11y-card" id="font-increase">
+                  <span class="a11y-glyph">A+</span>
+                  <span>A+ Increase</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="a11y-section">
+              <div class="a11y-section-label">SCREEN READER</div>
+              <div class="a11y-grid-2">
+                <button type="button" class="a11y-card" id="sr-selection">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                  <span>Read Selection</span>
+                </button>
+                <button type="button" class="a11y-card" id="sr-page">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                  <span>Read Page</span>
+                </button>
+                <button type="button" class="a11y-card is-muted" id="sr-pause" disabled>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="4" width="4" height="16" rx="1"/>
+                    <rect x="14" y="4" width="4" height="16" rx="1"/>
+                  </svg>
+                  <span>Pause</span>
+                </button>
+                <button type="button" class="a11y-card is-muted" id="sr-stop" disabled>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="5" width="14" height="14" rx="2"/>
+                  </svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <div class="a11y-speed-row">
+                <span class="a11y-speed-label">Speed: <span id="sr-speed-text">1.0&times;</span></span>
+                <div class="a11y-speed-controls">
+                  <button type="button" class="speed-btn" id="sr-speed-down" aria-label="Decrease reading speed">&minus;</button>
+                  <span class="speed-value" id="sr-speed-box">1.0&times;</span>
+                  <button type="button" class="speed-btn" id="sr-speed-up" aria-label="Increase reading speed">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="a11y-footer">
+              <button type="button" class="a11y-reset-btn" id="a11y-reset">Reset all</button>
+              <button type="button" class="a11y-close-btn" id="a11y-close">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="icon-btn" type="button" title="More options" aria-label="More options">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <circle cx="6" cy="12" r="1.6"/>
+            <circle cx="12" cy="12" r="1.6"/>
+            <circle cx="18" cy="12" r="1.6"/>
+          </svg>
+        </button>
+        <div class="user-avatar" title="Vishruti Jadhav">VJ</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Course Outline Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="course-drawer" id="course-drawer" aria-label="Course Outline" hidden>
+    <div class="drawer-header">
+      <h2 class="drawer-course-title">Introduction To Operating Systems</h2>
+      <div class="drawer-progress-row">
+        <a href="index.html" class="drawer-progress-link">Course Progress</a>
+        <span class="drawer-progress-stats"><strong>76.92%</strong> <span class="muted">(8 of 8)</span></span>
+      </div>
+    </div>
+    <nav class="drawer-nav" id="drawer-nav"></nav>
+  </aside>
+
+  <!-- Main Course Content Card -->
+  <main class="page-container course-viewer-card">
+    <div class="course-viewer-topbar">
+      <div class="course-topbar-left">
+        <button
+          type="button"
+          class="drawer-toggle-btn"
+          id="drawer-toggle-btn"
+          aria-label="Open course outline"
+          aria-expanded="false"
+          aria-controls="course-drawer"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <span class="material-pill" id="material-pill">Reading Material</span>
+      </div>
+
+      <div class="course-topbar-right">
+        <button type="button" class="bookmark-btn" id="bookmark-btn" title="Bookmark" aria-label="Bookmark">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+          </svg>
+        </button>
+        <button type="button" class="expand-btn" id="expand-btn" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="course-viewer-body" id="course-viewer-body">
+      <p class="course-content-lead">
+        <a href="#nptel-initiative" class="inline-link" onclick="event.preventDefault();">Click here</a> to view the NPTEL and its initiative
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
